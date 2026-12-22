@@ -136,40 +136,19 @@ export const MarketOverviewTab: React.FC<MarketOverviewTabProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold ${
-                isFree
-                  ? 'bg-[#fffbeb] text-[#d97706]'
-                  : 'bg-[#f0fdf4] text-[#16a34a]'
-              }`}
-            >
-              {isFree
-                ? 'Teaser Masking Active'
-                : perspective === 'bo_beast_vip'
-                  ? 'BO Beast Tier Isolated'
-                  : 'All 3 Call Tiers Unlocked'}
-            </span>
-
-            <button
-              type="button"
-              onClick={onToggleTicker}
-              aria-pressed={tickerPaused}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#e4e4e7] bg-white px-4 py-1.5 text-xs font-semibold text-[#09090b] transition hover:border-[#09090b]"
-            >
-              {tickerPaused ? (
-                <>
-                  <Play className="h-3.5 w-3.5" />
-                  Resume Live Ticks
-                </>
-              ) : (
-                <>
-                  <Pause className="h-3.5 w-3.5" />
-                  Pause Live Ticks
-                </>
-              )}
-            </button>
-          </div>
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold ${
+              isFree
+                ? 'bg-[#fffbeb] text-[#d97706]'
+                : 'bg-[#f0fdf4] text-[#16a34a]'
+            }`}
+          >
+            {isFree
+              ? 'Teaser Masking Active'
+              : perspective === 'bo_beast_vip'
+                ? 'BO Beast Tier Isolated'
+                : 'All 3 Call Tiers Unlocked'}
+          </span>
         </div>
 
         {/* 4 Index Cards */}
