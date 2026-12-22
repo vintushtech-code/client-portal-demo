@@ -11,6 +11,7 @@ import {
   INITIAL_EQUITY_CALLS,
   INITIAL_INDICES,
   INITIAL_KYC_RECORD,
+  INITIAL_TICKER_ITEMS,
   MEMBERSHIP_PLANS,
   RESEARCH_DOSSIERS,
 } from './data/mockPortalData';
@@ -23,6 +24,7 @@ import {
   PortalTab,
   PriceAlert,
   ResearchDossier,
+  TickerItem,
 } from './types/portal';
 import { formatInr } from './utils/formatters';
 
@@ -53,6 +55,7 @@ export const App: React.FC = () => {
   const [tickerPaused, setTickerPaused] = useState(false);
 
   const [indices, setIndices] = useState<MarketIndex[]>(INITIAL_INDICES);
+  const [tickerItems, setTickerItems] = useState<TickerItem[]>(INITIAL_TICKER_ITEMS);
   const [selectedTierFilter, setSelectedTierFilter] = useState<CallTier | 'ALL'>('ALL');
   const [alerts, setAlerts] = useState<PriceAlert[]>(loadSessionAlerts);
   const [toastMessage, setToastMessage] = useState<{
@@ -105,6 +108,15 @@ export const App: React.FC = () => {
           const nextChange = Number((idx.change + delta).toFixed(2));
           const nextPct = Number((idx.changePct + factor * 100).toFixed(2));
           return { ...idx, price: nextPrice, change: nextChange, changePct: nextPct };
+        })
+      );
+
+      setTickerItems((prev) =>
+        prev.map((item) => {
+          const factor = (Math.random() - 0.48) * 0.003;
+          const nextPrice = Number((item.price * (1 + factor)).toFixed(2));
+          const nextPct = Number((item.changePct + factor * 100).toFixed(2));
+          return { ...item, price: nextPrice, changePct: nextPct };
         })
       );
     }, 3000);
@@ -231,6 +243,7 @@ export const App: React.FC = () => {
           <MarketOverviewTab
             perspective={perspective}
             indices={indices}
+            tickerItems={tickerItems}
             tickerPaused={tickerPaused}
             onToggleTicker={() => setTickerPaused((p) => !p)}
             calls={INITIAL_EQUITY_CALLS}

@@ -16,6 +16,7 @@ import {
   MarketIndex,
   PerspectiveMode,
   PortalTab,
+  TickerItem,
 } from '../types/portal';
 import { computePnlPct, formatInr, formatWholeInr } from '../utils/formatters';
 import { WealthHero } from './WealthHero';
@@ -23,6 +24,7 @@ import { WealthHero } from './WealthHero';
 interface MarketOverviewTabProps {
   perspective: PerspectiveMode;
   indices: MarketIndex[];
+  tickerItems: TickerItem[];
   tickerPaused: boolean;
   onToggleTicker: () => void;
   calls: EquityCall[];
@@ -34,6 +36,7 @@ interface MarketOverviewTabProps {
 export const MarketOverviewTab: React.FC<MarketOverviewTabProps> = ({
   perspective,
   indices,
+  tickerItems,
   tickerPaused,
   onToggleTicker,
   calls,
@@ -52,6 +55,66 @@ export const MarketOverviewTab: React.FC<MarketOverviewTabProps> = ({
         onExploreCalls={onExploreCalls}
         onNavigateTab={onNavigateTab}
       />
+
+      {/* TradingView-Style Live Stock Ticker Tape Widget */}
+      <div className="border-y border-[#e4e4e7] bg-white px-4 py-3 sm:px-8 lg:px-10">
+        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4">
+          <div className="relative flex-1 overflow-hidden">
+            <div
+              className={`animate-ticker items-center gap-6 ${
+                tickerPaused ? 'animate-ticker-paused' : ''
+              }`}
+            >
+              {[...tickerItems, ...tickerItems].map((item, idx) => {
+                const isUp = item.changePct >= 0;
+                const masked = isFree && item.symbol !== 'NIFTY 50';
+                return (
+                  <div
+                    key={`${item.symbol}-${idx}`}
+                    className="inline-flex shrink-0 items-center gap-2.5 border-r border-[#e4e4e7] pr-6 text-xs"
+                  >
+                    <span className="font-bold tracking-tight text-[#09090b]">
+                      {masked ? '••••••••' : item.symbol}
+                    </span>
+                    <span className="font-semibold text-[#27272a]">
+                      {masked ? '₹•••.••' : `₹${formatInr(item.price)}`}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                        isUp
+                          ? 'bg-[#f0fdf4] text-[#16a34a]'
+                          : 'bg-[#fef2f2] text-[#dc2626]'
+                      }`}
+                    >
+                      {isUp ? 'UP +' : 'DOWN '}
+                      {item.changePct.toFixed(2)}%
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onToggleTicker}
+            aria-pressed={tickerPaused}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#e4e4e7] bg-[#fafafa] px-3.5 py-1.5 text-[11px] font-semibold text-[#09090b] transition hover:border-[#09090b]"
+          >
+            {tickerPaused ? (
+              <>
+                <Play className="h-3 w-3" />
+                Resume Ticker
+              </>
+            ) : (
+              <>
+                <Pause className="h-3 w-3" />
+                Pause Ticker
+              </>
+            )}
+          </button>
+        </div>
+      </div>
 
       {/* Spacious Market Overview Body (No Marquee Scroll) */}
       <div className="mx-auto max-w-[1280px] space-y-10 px-5 py-12 sm:px-8 lg:px-10">
